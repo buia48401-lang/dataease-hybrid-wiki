@@ -1,0 +1,32 @@
+{
+  "name": "dataease-hybrid-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DataEase v3 企业级知识工作台（MaxKB v2 混合架构）",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "scripts": {
+    "predev": "pnpm --filter @hybrid/contracts build && pnpm --filter @hybrid/maxkb-adapter build",
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm --filter @hybrid/api dev\" \"pnpm --filter @hybrid/web dev\"",
+    "build": "pnpm --filter @hybrid/contracts build && pnpm --filter @hybrid/maxkb-adapter build && pnpm --filter @hybrid/api build && pnpm --filter @hybrid/web build",
+    "typecheck": "pnpm --filter @hybrid/contracts build && pnpm --filter @hybrid/maxkb-adapter build && pnpm -r typecheck",
+    "test": "pnpm --filter @hybrid/contracts build && pnpm --filter @hybrid/maxkb-adapter build && pnpm -r test",
+    "wiki:lint": "pnpm --filter @hybrid/api wiki:lint",
+    "wiki:compile": "pnpm --filter @hybrid/api wiki:compile",
+    "graph:extract": "pnpm --filter @hybrid/api graph:extract",
+    "graph:check": "pnpm --filter @hybrid/api graph:check",
+    "eval:qa": "pnpm --filter @hybrid/api eval:qa"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

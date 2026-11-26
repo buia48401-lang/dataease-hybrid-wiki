@@ -1,0 +1,59 @@
+{
+  "code": 200,
+  "message": "成功",
+  "data": {
+    "id": "01a2167f-63d0-7ee3-b042-9b999ad72389",
+    "name": "企业级高级知识答疑助手",
+    "desc": "",
+    "prologue": "- 我是企业知识库产品答疑助手，仅依据指定文档回答 DataEase v3 产品概念、数据源配置和仪表板制作问题。\n- DataEase 是什么？\n- DataEase 支持哪些数据源类型？\n- 数据源和数据集有什么区别？\n- 配置 MySQL 数据源需要填写哪些参数？",
+    "icon": "./favicon.ico",
+    "type": "WORK_FLOW",
+    "dialogue_number": 0,
+    "problem_optimization": false,
+    "stt_model_id": null,
+    "tts_model_id": null,
+    "stt_model_enable": false,
+    "tts_model_enable": false,
+    "tts_type": "BROWSER",
+    "tts_autoplay": false,
+    "stt_autosend": false,
+    "file_upload_enable": false,
+    "file_upload_setting": {},
+    "work_flow": {
+      "nodes": [
+        {
+          "x": 360,
+          "y": 2810,
+          "id": "base-node",
+          "type": "base-node",
+          "properties": {
+            "config": {},
+            "height": 819.9,
+            "showNode": true,
+            "stepName": "基本信息",
+            "node_data": {
+              "desc": "",
+              "name": "企业级高级知识答疑助手",
+              "prologue": "- 我是企业知识库产品答疑助手，仅依据指定文档回答 DataEase v3 产品概念、数据源配置和仪表板制作问题。\n- DataEase 是什么？\n- DataEase 支持哪些数据源类型？\n- 数据源和数据集有什么区别？\n- 配置 MySQL 数据源需要填写哪些参数？",
+              "tts_type": "BROWSER",
+              "stt_model_id_type": "default",
+              "long_term_model_id_type": "default"
+            },
+            "enableException": false,
+            "input_field_list": [],
+            "user_input_config": {
+              "title": "用户输入"
+            },
+            "api_input_field_list": [],
+            "chat_input_field_list": [],
+            "user_input_field_list": []
+          }
+        }
+      ]
+    },
+    "show_source": true,
+    "show_exec": true,
+    "show_share": true,
+    "language": null
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "maxkb_version": "MaxKB API v2（OAS 3.0；精确补丁号未暴露）",
+  "edition": "社区版",
+  "app_id": "01a2167f-63d0-7ee3-b042-9b999ad72389",
+  "app_name": "企业级高级知识答疑助手",
+  "app_type": "WORK_FLOW",
+  "citation_channel": "L1_workflow_citation_envelope",
+  "embedding_model": "<待人工补填>",
+  "llm_model": "<待人工补填>",
+  "temperature": "<待人工补填>",
+  "retrieval_mode": "<待人工补填>",
+  "similarity_threshold": "<待人工补填>",
+  "per_kb_top_n": "<待人工补填>",
+  "max_reference_chars": "<待人工补填>",
+  "history_turns_for_eval": 0,
+  "show_source": true,
+  "show_exec_details": true,
+  "raw_kb_id": "01a20910-ea36-7233-bb2f-9c4e1f44f8af",
+  "wiki_kb_id": "<待人工补填>",
+  "published_at": "<待人工补填>"
+}

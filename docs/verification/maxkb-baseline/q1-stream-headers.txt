@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 26 Nov 2026 16:28:12 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+Content-Type: text/event-stream;charset=utf-8
+Cache-Control: no-cache
+Vary: Accept, Accept-Language
+Allow: POST, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Language: zh-cn
+

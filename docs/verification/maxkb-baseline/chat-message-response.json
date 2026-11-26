@@ -1,0 +1,20 @@
+{
+  "code": 200,
+  "message": "成功",
+  "data": {
+    "chat_id": "01a20b83-081c-7620-8ef5-962a8b49bab7",
+    "id": "01a20b87-e0cd-7731-bb85-2e5345a6f6e1",
+    "operate": true,
+    "content": "当前资料未包含相关信息，请补充资料或转人工确认。",
+    "is_end": true,
+    "reasoning_content": "",
+    "answer_list": [
+      {
+        "content": "当前资料未包含相关信息，请补充资料或转人工确认。",
+        "reasoning_content": ""
+      }
+    ],
+    "completion_tokens": 0,
+    "prompt_tokens": 0
+  }
+}

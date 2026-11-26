@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+apps/web/.next/
+apps/*/dist/
+packages/*/dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+Thumbs.db

@@ -1,0 +1,116 @@
+topic: hybrid-maxkb-llm-wiki
+version: "2.0.0-hybrid"
+architecture: hybrid-maxkb-v2-workbuddy
+baseline_reference: "../01-混合架构执行方法论.md"
+maxkb_tested_version: "v2.10.8-lts (community)"
+skill_count: 12
+domains:
+  environment: 开发环境与工程地基
+  knowledge-ingestion: 资料治理、三段式编译与 MaxKB 桥接
+  graph: 知识图谱与架构资产
+  qa: 可溯源问答与分层评估
+  delivery: 全链路验收、交接与独立源码交付
+skills:
+  - name: assembling-hybrid-wiki-workspace
+    domain: environment
+    nodes: [N0]
+    action: replaced-and-pruned
+    replaces: [assembling-dsh-wiki-session, restoring-dsh-browser-runtime]
+    entry: assembling-hybrid-wiki-workspace/SKILL.md
+    status: active
+
+  - name: scaffolding-llm-wiki-monorepo
+    domain: environment
+    nodes: [N1]
+    action: revised
+    replaces: [scaffolding-llm-wiki-monorepo]
+    entry: scaffolding-llm-wiki-monorepo/SKILL.md
+    status: active
+
+  - name: building-document-processing-center
+    domain: knowledge-ingestion
+    nodes: [N2]
+    action: extended
+    replaces: [building-document-processing-center]
+    entry: building-document-processing-center/SKILL.md
+    status: active
+
+  - name: compiling-and-updating-traceable-wiki
+    domain: knowledge-ingestion
+    nodes: [N3, N5]
+    action: merged-and-upgraded
+    replaces: [compiling-traceable-wiki, updating-traceable-wiki]
+    entry: compiling-and-updating-traceable-wiki/SKILL.md
+    status: active
+
+  - name: syncing-maxkb-dual-kb-and-mapping
+    domain: knowledge-ingestion
+    nodes: [N4]
+    action: created
+    replaces: []
+    entry: syncing-maxkb-dual-kb-and-mapping/SKILL.md
+    status: active
+
+  - name: extracting-knowledge-graph-contract
+    domain: graph
+    nodes: [N6]
+    action: revised
+    replaces: [extracting-knowledge-graph-contract]
+    entry: extracting-knowledge-graph-contract/SKILL.md
+    status: active
+
+  - name: building-dual-view-knowledge-graph
+    domain: graph
+    nodes: [N7A, N7C]
+    action: merged-and-upgraded
+    replaces: [building-svg-knowledge-graph, enhancing-webgl-knowledge-graph]
+    entry: building-dual-view-knowledge-graph/SKILL.md
+    status: active
+
+  - name: creating-editable-architecture-diagram
+    domain: graph
+    nodes: [N7B]
+    action: rewritten
+    replaces: [creating-editable-architecture-diagram]
+    entry: creating-editable-architecture-diagram/SKILL.md
+    status: active
+
+  - name: building-traceable-qa
+    domain: qa
+    nodes: [N8]
+    action: rewritten
+    replaces: [building-traceable-qa]
+    entry: building-traceable-qa/SKILL.md
+    status: active
+
+  - name: evaluating-qa-quality
+    domain: qa
+    nodes: [N9]
+    action: rewritten
+    replaces: [evaluating-qa-quality]
+    entry: evaluating-qa-quality/SKILL.md
+    status: active
+
+  - name: accepting-hybrid-wiki-user-journey
+    domain: delivery
+    nodes: [N10A]
+    action: upgraded
+    replaces: [accepting-llm-wiki-user-journey]
+    entry: accepting-hybrid-wiki-user-journey/SKILL.md
+    status: active
+
+  - name: handing-off-and-delivering-hybrid-wiki
+    domain: delivery
+    nodes: [N10B, N10C]
+    action: merged-and-rewritten
+    replaces: [handing-off-llm-wiki-project, delivering-llm-wiki-product]
+    entry: handing-off-and-delivering-hybrid-wiki/SKILL.md
+    status: active
+
+retired_from_original_pack:
+  - name: restoring-dsh-browser-runtime
+    reason: "仅针对 DSH Studio 的 dsh-builtin-browser 与 Electron 43.4.0 运行时补丁，WorkBuddy 混合架构不适用。"
+
+compliance_boundary:
+  original_task_skills_preserved_readonly: "04-Agent知识库与Skills/skills/ (15 原件未改动)"
+  course_project_packs_excluded: "02-课件配套材料/03-DSH运行能力包/02-项目Skills/ (8 套未附统一独立开源许可，商单交付不直接打包，校验脚本统一在项目仓库内独立实现)"
