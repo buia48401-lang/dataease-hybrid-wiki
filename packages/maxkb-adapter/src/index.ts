@@ -113,9 +113,14 @@ export function maskApiKey(key: string): string {
   return `${key.slice(0, 4)}****${key.slice(-4)}`;
 }
 
+export function normalizeMaxkbBaseUrl(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  return trimmed.replace(/\/chat\/api(?:-doc)?(?:\/.*)?$/i, "").replace(/\/+$/, "");
+}
+
 export function loadMaxkbConfigFromEnv(env: NodeJS.ProcessEnv = process.env): MaxkbAdapterConfig {
   return {
-    baseUrl: (env.MAXKB_BASE_URL ?? "").replace(/\/+$/, ""),
+    baseUrl: normalizeMaxkbBaseUrl(env.MAXKB_BASE_URL ?? ""),
     apiKey: env.MAXKB_API_KEY ?? "",
     appId: env.MAXKB_APP_ID ?? "01a2167f-63d0-7ee3-b042-9b999ad72389",
     rawKbId: env.MAXKB_RAW_KB_ID ?? "01a20910-ea36-7233-bb2f-9c4e1f44f8af",
