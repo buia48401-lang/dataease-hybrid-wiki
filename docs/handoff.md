@@ -2,7 +2,7 @@
 
 ## 1. 两层 Git 指针（禁止 amend）
 
-- **产品代码与验证基线提交 (`product_head`)**：`3c297c6b5a42ee3a0484a18e7c533bb3043a1fe0`（`3c297c6`）
+- **产品代码与验证基线提交 (`product_head`)**：`b309340bf844b97c6bab2c47c5d3adf09ff4517b`（`b309340`）
 - **文档与交接记录提交**：本 `docs/handoff.md` 与 `README.md` 位于紧随 `product_head` 之后的独立 docs-only 提交中，不修改或 `amend` 任何产品代码提交。
 
 ### 里程碑提交链
@@ -16,6 +16,7 @@
 | `b96087a` | N4–N9 | 双库映射与 RRF、`/documents/[id]/changes` A/B 切换与回滚、21 节点/38 边图谱与三视图、7 类 SSE 问答与强制引用门禁、`/evaluation` Q1–Q9 评测、`/settings` 脱敏探测 |
 | `b3cbe16` | N7B | 架构图三件套 (`docs/architecture/system.excalidraw` / `system.svg` / `system.png`) 与 SHA-256 清单 |
 | `3c297c6` | N10A | 纯 Three.js WebGL 3D 力导向图谱修复与 9/9 实时浏览器验收闭环证据 |
+| `b309340` | N10C Fix | 修复 `.gitignore` 未锚定 `data/` 导致 `apps/api/src/data/db.ts` 漏入归档的问题 |
 
 ## 2. 自动化测试与静态验证结果（`product_head`）
 
