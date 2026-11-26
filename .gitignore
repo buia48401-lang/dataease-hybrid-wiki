@@ -5,7 +5,7 @@ node_modules/
 apps/web/.next/
 apps/*/dist/
 packages/*/dist/
-data/
+/data/
 *.db
 *.db-wal
 *.db-shm
