@@ -64,6 +64,6 @@ replaces:
 ## 常见陷阱
 
 - 反复 `git commit --amend` 试图让 `docs/handoff.md` 里的 hash 与最终 HEAD 相等，陷入死循环。
-- 只在原开发目录跑通构建就直接发 ZIP 给客户，忽略了缺失依赖、硬编码本机绝对路径或遗漏 `.env.example` 字段的问题。
+- 只在原开发目录跑通构建就直接发 ZIP 给客户，忽略了缺失依赖、硬编码本机绝对路径、遗漏 `.env.example` 字段，或 `.gitignore` 误写未锚定的 `data/` 导致 `apps/api/src/data/db.ts` 未被归档的问题（必须写根锚定 `/data/` 并以 N10C 洁净目录 `pnpm test` 兜底拦截）。
 - 打包时不小心把 `.env`、含真实 API Key 的测试响应或 `node_modules` 打进压缩包造成密钥泄露或包体膨胀。
 - 在验收单或 README 中滥用“企业级全套永久维护”等模糊承诺，引发商用交付范围扯皮。

@@ -29,7 +29,8 @@ replaces: []
 3. **建立六字段《Raw / Wiki / MaxKB 来源映射表》并落入 SQLite**：
    - 必备字段：`maxkb_document_id`、`maxkb_paragraph_id`、`raw_id`、`raw_anchor`、`wiki_slug`、`mapping_status（verified / unverified / stale）`；
    - 审计扩展字段：`source_type（raw | wiki）`、`char_start`、`char_end`、`anchor_strategy（exact | disambiguated | fuzzy | unverified）`、`verified_at`；
-   - 凡未从真实链路或确定性对齐获得的字段必须留空或标 `unverified`，严禁靠相似文件名猜测补齐。
+   - 凡未从真实链路或确定性对齐获得的字段必须留空或标 `unverified`，严禁靠相似文件名猜测补齐；
+   - **UUIDv7 主键防碰撞（实跑必补）**：MaxKB v2 的 `paragraph_id` 为 UUIDv7（前 12 位为相同毫秒级时间戳前缀），映射表主键必须使用完整 `paragraph_id`（如 `map-${paragraph_id}`），**严禁执行 `.slice(0, 12)` 截断**，否则会触发批量主键冲突覆盖。
 4. **落地五步确定性 `raw_anchor` 文本对齐算法（补偿 MaxKB 无字符 offset）**：
    - **Step 0 去图与空白预处理**：实测 MaxKB 会将 Word 内嵌图片转为 `![...](./oss/file/<uuid>)` 且分离 `title` 与 `content`；对齐前必须先剥离 `./oss/file/` 图片链接标记、规范化中英文空白与换行，并将段落 `title` 纳入位置线索；
    - **Step 1 `exact`**：归一化文本在对应本地清洗稿中唯一精确命中 → 写入 `char_start / char_end` 与 `verified`；

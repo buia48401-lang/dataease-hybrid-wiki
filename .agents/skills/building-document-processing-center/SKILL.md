@@ -22,7 +22,7 @@ replaces:
 1. 扩展 `packages/contracts` 冻结资料与同步台账合同：
    - 资料记录包含：`source_id`、`raw_version_id`、`file_name`、`source`、`product_version`、`acquired_at`、`sha256`、`size_bytes`、`status`、`eval_question_refs`、`cleaned_path`、`raw_anchor_count`、`maxkb_document_id`、`sync_status`、`error_message`、`updated_at`；
    - **MaxKB 同步台账（`sync_jobs`）**包含：`job_id`、`document_id`、`target_kb(raw|wiki)`、`operation(create|upload|reindex|switch_kb)`、`execution_mode(auto|manual)`、`status(pending|running|awaiting_manual|succeeded|failed)`、`maxkb_document_id`、`operator`、`error_message`、`created_at`、`updated_at`。
-2. 在 SQLite 中幂等初始化 `documents`、`document_versions` 与 `sync_jobs` 表及索引；将 repository 设为唯一状态来源，同步更新 `/api/overview` 使 Dashboard 与资料中心读同一份持久化统计。
+2. 在 SQLite（优先使用 Node 24 内置 `node:sqlite` 的 `DatabaseSync`，实现 Windows/Linux 零 C++ Build Tools 安装）中幂等初始化 `documents`、`document_versions` 与 `sync_jobs` 表及索引；将 repository 设为唯一状态来源，同步更新 `/api/overview` 使 Dashboard 与资料中心读同一份持久化统计。
 3. 落地 **Raw 不可变存储与 SHA-256 查重**：
    - 上传文件先校验扩展名、非空内容与 50 MB 上限，读取字节并计算 SHA-256；
    - 相同内容即使文件名不同也返回既有记录与 `duplicate: true`，不生成两套有效资产；
@@ -34,7 +34,7 @@ replaces:
 5. 实现 **MaxKB 同步任务视图与人工回填机制**：
    - 结合 `packages/maxkb-adapter` 的实测能力边界：社区版无公开管理 API 或未实测可用的同步动作，不得伪造自动成功，而是自动创建 `execution_mode = manual`、`status = awaiting_manual` 的 `sync_jobs` 任务单；
    - 提供人工回填接口与 UI 表单，允许操作者在 MaxKB 后台完成导入后回填真实 `maxkb_document_id` 与处理状态，并写入审计时间戳。
-6. 实现幂等真实资料种子初始化：首次启动直接读取预置的只读原始资料目录（`01_原始资料`）、清洗稿目录（`02_清洗后资料`）与哈希清单（`03_资料manifest/raw-sha256.csv`）幂等载入 D1—D5 真实资料，不在正式业务界面暴露“载入内置测试数据”按钮，保证反复启动不重复插入。
+6. 实现幂等真实资料种子初始化：首次启动直接读取预置的只读原始资料目录（`01_原始资料`）、清洗稿目录（`02_清洗后资料`）与哈希清单（`03_资料manifest/raw-sha256.csv`）幂等载入 D1—D5 真实资料（**编码防踩坑**：清单 CSV 可能为 GBK/GB18030 编码，必须先以 `new TextDecoder("utf-8", { fatal: true })` 解码，抛错后自动回退 `new TextDecoder("gb18030")`，防止中文文件名乱码导致匹配失败），不在正式业务界面暴露“载入内置测试数据”按钮，保证反复启动不重复插入。
 7. 前端 `/documents` 使用面向业务用户的中文文案（避免暴露 chunk/embedding/schema 等底层术语），完整复刻高质感资料中心交互：
    - 顶部 5 张 KPI 统计卡 + 搜索框 + 5 个状态胶囊筛选 + 文件类型/业务主题双下拉 + 居中「导入资料」拖放弹窗 + 8 列分页表格（10 条/页）；
    - **右侧「资料详情抽屉」**：点击任意行或「查看」滑出抽屉，展示状态与 Wiki/MaxKB 同步徽标、关联 Wiki 页深链（`/wiki?slug=...`）、阶段处理轨迹、解析/清洗正文预览、分段卡片、人工同步回填表单、底部「更新资料（`PATCH /api/documents/:id`）」与「删除资料（`DELETE /api/documents/:id`，含依赖拦截）」及跳转 `/documents/:id/changes` 入口；完整处理 `loading / loaded / empty / error` 四种状态。

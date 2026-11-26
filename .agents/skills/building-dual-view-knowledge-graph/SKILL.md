@@ -1,6 +1,6 @@
 ---
 name: building-dual-view-knowledge-graph
-description: 基于同一真实图谱 API，先构建零外部图形依赖的确定性原生 SVG 结构视图基线（Checkpoint A），再在保留 SVG 基线的前提下兼容叠加 AntV G6 主题聚类图（默认主视图）与本地锁版本 Three.js / 3d-force-graph 深空 WebGL 3D 视图（Checkpoint B），强制 dynamic ssr:false 与节点/边/degree 100% 守恒。Use when 图谱数据合同与 API 已就绪，需要分两阶段交付可读、可排错、可展示的三视图兼容知识图谱页面时。
+description: 基于同一真实图谱 API，先构建零外部图形依赖的确定性原生 SVG 结构视图基线（Checkpoint A），再在保留 SVG 基线的前提下兼容叠加 AntV G6 主题聚类图（默认主视图）与本地纯 Three.js 深空 WebGL 3D 视图（Checkpoint B），强制 dynamic ssr:false 与节点/边/degree 100% 守恒。Use when 图谱数据合同与 API 已就绪，需要分两阶段交付可读、可排错、可展示的三视图兼容知识图谱页面时。
 domain: graph
 architecture: hybrid-maxkb-v2
 replaces:
@@ -16,7 +16,7 @@ replaces:
 
 - 图谱概览、节点、边 API 均可正常访问，四类节点与关系语义已在 `packages/contracts` 冻结。
 - `/wiki` 页面已支持按真实 `wiki_slug` 深链打开。
-- 执行 Checkpoint B 前，Checkpoint A 的原生 SVG 基线已通过测试与真实浏览器走查，且项目本地已安装并锁定 `@antv/g6` 以及同版本的 `three` 与 `3d-force-graph`（运行时零 CDN 依赖）。
+- 执行 Checkpoint B 前，Checkpoint A 的原生 SVG 基线已通过测试与真实浏览器走查，且项目本地已安装 `@antv/g6` 与 `three`（运行时零 CDN 依赖；**禁止混用 `3d-force-graph` 封装库**，实测与新版 `three` 存在 `intersectsFrustum is not a function` 运行时崩溃）。
 
 ## 实操流程
 
@@ -34,11 +34,11 @@ replaces:
 7. **先对账守恒，再进渲染**：建立强类型数据适配器，将真实业务节点映射为颜色（按类型映射至最多 8 个领域色）、尺寸（仅由预计算 `degree` 决定）与固定 seed 初始坐标；**严格断言适配前后节点数、边数、degree 总和（等于边端点数）完全一致**，数量不守恒即中止渲染。
 8. **项目自有配色机检与强制禁用 SSR**：
    - 在项目内实现自有 palette 校验脚本/测试，核验深色/科技/浅色主题下的对比度、防过曝与四类节点色相可辨性（不声称运行外部随包脚本）；
-   - **强制避坑**：`@antv/g6` 与 `three` / `3d-force-graph` 画布组件均必须通过 Next.js `dynamic(() => import(...), { ssr: false })` 禁用服务端渲染，彻底杜绝 `pnpm build` 报 `window is not defined`。
-9. **AntV G6 聚类图（默认主视图）+ 本地 3D 深空视图双增强**：
+   - **强制避坑**：`@antv/g6` 与 `three` 3D 画布组件均必须通过 Next.js `dynamic(() => import(...), { ssr: false })` 禁用服务端渲染，彻底杜绝 `pnpm build` 报 `window is not defined`。
+9. **AntV G6 聚类图（默认主视图）+ 本地纯 Three.js 3D 深空视图双增强**：
    - **G6 聚类图**：按业务主题渲染彩色虚线聚类包络，提供「聚类复位」「适配全图」、拖拽探索、滚轮缩放、点击聚焦一跳关系与深浅/科技三主题背景自适应；
-   - **3D 深空视图（私有副本隔离防 `node not found`）**：每次创建 3D 图实例前深拷贝私有 `renderNodes` 与 `renderLinks`，并将每条 link 的 `source`/`target` 重置为原始字符串 ID，显式按字段绑定 `.graphData({ nodes: renderNodes, links: renderLinks }).nodeId("id").linkSource("source").linkTarget("target")`，`d3Force()` 返回值先判空。
-10. **稳定显色与克制辉光**：3D 视图通过 `nodeThreeObject` 构建低面数 `SphereGeometry` 与不受光照影响的 `MeshBasicMaterial`（色随类型、大随 degree）；后处理 bloom 从克制参数（如 `1.3 / 0.6 / 0.15`）起步实测，不靠盲目加灯掩盖材质问题。
+   - **3D 深空视图（纯 Three.js 原生渲染器，零封装冲突）**：直接基于 `THREE.Scene` + `THREE.PerspectiveCamera` + `THREE.WebGLRenderer` + 确定性 3D 力导向布局（在深拷贝私有节点数组上迭代，绝不污染父层 `nodes`/`edges`）+ `THREE.LineSegments` + `THREE.Raycaster` 点击选中与拖拽旋转/滚轮缩放，彻底规避 `3d-force-graph` 与新版 `three` 之间的 `intersectsFrustum` 及 Strict Mode `node not found` 崩溃。
+10. **稳定显色与星野背景**：3D 节点使用低面数 `SphereGeometry` 与不受光照影响的 `MeshBasicMaterial`（色随类型、大随 degree，选中节点叠加半透明光晕球），背景配深空 `#050a14` 与微弱星点，不靠盲目加灯掩盖材质问题。
 11. **共享状态、底部双分布卡与完整生命周期清理**：
     - 三视图切换（`G6 聚类图` / `结构视图` / `3D 深空视图`）、搜索定位、类型/关系胶囊筛选、悬停弱化、点击一跳邻居、相机聚焦、复位与 3D 自动环游全部共享父层状态；用户交互时立即停止自动环游；
     - 画布下方保留双列「节点类型分布」与「边语义分布」卡片；React `useEffect` 清理阶段必须停止全部定时器、移除事件监听、析构 G6 / 3D 图实例并置空引用。
