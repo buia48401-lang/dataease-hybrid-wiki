@@ -1,0 +1,193 @@
+[
+  {
+    "businessKey": "page:dashboard-quickstart-workflow",
+    "name": "三分钟快速上手：从 MySQL 到仪表板制作全流程",
+    "label": "三分钟快速上手：从 MySQL 到仪表板制作全流程",
+    "type": "PAGE",
+    "topic": "quickstart",
+    "wikiSlug": "dashboard-quickstart-workflow",
+    "id": "node_1",
+    "degree": 11
+  },
+  {
+    "businessKey": "page:dataease-product-overview",
+    "name": "DataEase v3 产品定位与三层功能架构",
+    "label": "DataEase v3 产品定位与三层功能架构",
+    "type": "PAGE",
+    "topic": "product",
+    "wikiSlug": "dataease-product-overview",
+    "id": "node_2",
+    "degree": 8
+  },
+  {
+    "businessKey": "page:datasource-types-and-architecture",
+    "name": "DataEase 支持的五大类数据源与版本清单",
+    "label": "DataEase 支持的五大类数据源与版本清单",
+    "type": "PAGE",
+    "topic": "datasource",
+    "wikiSlug": "datasource-types-and-architecture",
+    "id": "node_3",
+    "degree": 10
+  },
+  {
+    "businessKey": "page:datasource-vs-dataset",
+    "name": "数据源与数据集的核心区别与上下游关系",
+    "label": "数据源与数据集的核心区别与上下游关系",
+    "type": "PAGE",
+    "topic": "dataset",
+    "wikiSlug": "datasource-vs-dataset",
+    "id": "node_4",
+    "degree": 9
+  },
+  {
+    "businessKey": "page:mysql-datasource-setup",
+    "name": "配置 MySQL 数据源完整手册（前提、参数与实操示例）",
+    "label": "配置 MySQL 数据源完整手册（前提、参数与实操示例）",
+    "type": "PAGE",
+    "topic": "mysql",
+    "wikiSlug": "mysql-datasource-setup",
+    "id": "node_5",
+    "degree": 9
+  },
+  {
+    "businessKey": "page:qa-traceability-and-refusal-policy",
+    "name": "企业知识库问答溯源与越界拒答治理策略",
+    "label": "企业知识库问答溯源与越界拒答治理策略",
+    "type": "PAGE",
+    "topic": "general",
+    "wikiSlug": "qa-traceability-and-refusal-policy",
+    "id": "node_6",
+    "degree": 5
+  },
+  {
+    "businessKey": "source:content/raw/02_清洗后资料/D1_产品介绍.docx",
+    "name": "D1 · D1_产品介绍.docx",
+    "label": "D1 · D1_产品介绍.docx",
+    "type": "SOURCE",
+    "sourcePath": "content/raw/02_清洗后资料/D1_产品介绍.docx",
+    "id": "node_7",
+    "degree": 4
+  },
+  {
+    "businessKey": "source:content/raw/02_清洗后资料/D2_数据源概述.docx",
+    "name": "D2 · D2_数据源概述.docx",
+    "label": "D2 · D2_数据源概述.docx",
+    "type": "SOURCE",
+    "sourcePath": "content/raw/02_清洗后资料/D2_数据源概述.docx",
+    "id": "node_8",
+    "degree": 3
+  },
+  {
+    "businessKey": "source:content/raw/02_清洗后资料/D3_数据集概述.docx",
+    "name": "D3 · D3_数据集概述.docx",
+    "label": "D3 · D3_数据集概述.docx",
+    "type": "SOURCE",
+    "sourcePath": "content/raw/02_清洗后资料/D3_数据集概述.docx",
+    "id": "node_9",
+    "degree": 1
+  },
+  {
+    "businessKey": "source:content/raw/02_清洗后资料/D4_配置MySQL数据源.docx",
+    "name": "D4 · D4_配置MySQL数据源.docx",
+    "label": "D4 · D4_配置MySQL数据源.docx",
+    "type": "SOURCE",
+    "sourcePath": "content/raw/02_清洗后资料/D4_配置MySQL数据源.docx",
+    "id": "node_10",
+    "degree": 2
+  },
+  {
+    "businessKey": "source:content/raw/02_清洗后资料/D5_快速入门.docx",
+    "name": "D5 · D5_快速入门.docx",
+    "label": "D5 · D5_快速入门.docx",
+    "type": "SOURCE",
+    "sourcePath": "content/raw/02_清洗后资料/D5_快速入门.docx",
+    "id": "node_11",
+    "degree": 2
+  },
+  {
+    "businessKey": "topic:dataset",
+    "name": "数据集",
+    "label": "数据集",
+    "type": "TOPIC",
+    "topic": "dataset",
+    "id": "node_12",
+    "degree": 1
+  },
+  {
+    "businessKey": "topic:datasource",
+    "name": "数据源",
+    "label": "数据源",
+    "type": "TOPIC",
+    "topic": "datasource",
+    "id": "node_13",
+    "degree": 1
+  },
+  {
+    "businessKey": "topic:general",
+    "name": "通用文档",
+    "label": "通用文档",
+    "type": "TOPIC",
+    "topic": "general",
+    "id": "node_14",
+    "degree": 1
+  },
+  {
+    "businessKey": "topic:mysql",
+    "name": "MySQL 配置",
+    "label": "MySQL 配置",
+    "type": "TOPIC",
+    "topic": "mysql",
+    "id": "node_15",
+    "degree": 1
+  },
+  {
+    "businessKey": "topic:product",
+    "name": "产品概览",
+    "label": "产品概览",
+    "type": "TOPIC",
+    "topic": "product",
+    "id": "node_16",
+    "degree": 1
+  },
+  {
+    "businessKey": "topic:quickstart",
+    "name": "快速上手",
+    "label": "快速上手",
+    "type": "TOPIC",
+    "topic": "quickstart",
+    "id": "node_17",
+    "degree": 1
+  },
+  {
+    "businessKey": "type:concept",
+    "name": "概念",
+    "label": "概念",
+    "type": "PAGE_TYPE",
+    "id": "node_18",
+    "degree": 2
+  },
+  {
+    "businessKey": "type:system",
+    "name": "系统",
+    "label": "系统",
+    "type": "PAGE_TYPE",
+    "id": "node_19",
+    "degree": 1
+  },
+  {
+    "businessKey": "type:playbook",
+    "name": "手册",
+    "label": "手册",
+    "type": "PAGE_TYPE",
+    "id": "node_20",
+    "degree": 2
+  },
+  {
+    "businessKey": "type:policy",
+    "name": "策略",
+    "label": "策略",
+    "type": "PAGE_TYPE",
+    "id": "node_21",
+    "degree": 1
+  }
+]

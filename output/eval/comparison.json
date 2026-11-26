@@ -1,0 +1,74 @@
+{
+  "regressionFree": true,
+  "regressions": [],
+  "persistentFailures": [
+    "Q3",
+    "Q6"
+  ],
+  "scoreDelta": 0,
+  "metricDeltas": [
+    {
+      "key": "correct_source_hit",
+      "label": "正确资料命中",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    },
+    {
+      "key": "citation_valid",
+      "label": "引用有效",
+      "before": 0.8571,
+      "after": 0.8571,
+      "trend": "flat"
+    },
+    {
+      "key": "active_version_only",
+      "label": "当前有效版本",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    },
+    {
+      "key": "unanswerable_honesty",
+      "label": "无答案诚实",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    },
+    {
+      "key": "answer_completed",
+      "label": "回答完成",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    },
+    {
+      "key": "required_evidence_coverage",
+      "label": "必要证据覆盖",
+      "before": 0.9048,
+      "after": 0.9048,
+      "trend": "flat"
+    },
+    {
+      "key": "faithfulness",
+      "label": "忠于证据",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    },
+    {
+      "key": "factual_citation_coverage",
+      "label": "知识陈述引用覆盖",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    },
+    {
+      "key": "anomaly_resilience",
+      "label": "异常稳健",
+      "before": 1,
+      "after": 1,
+      "trend": "flat"
+    }
+  ]
+}

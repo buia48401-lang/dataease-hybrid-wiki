@@ -1,0 +1,306 @@
+[
+  {
+    "id": "edge:node_1->node_11:CITES",
+    "source": "node_1",
+    "target": "node_11",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_10:CITES",
+    "source": "node_1",
+    "target": "node_10",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_7:CITES",
+    "source": "node_1",
+    "target": "node_7",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_2:LINKS_TO",
+    "source": "node_1",
+    "target": "node_2",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_4:LINKS_TO",
+    "source": "node_1",
+    "target": "node_4",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_5:LINKS_TO",
+    "source": "node_1",
+    "target": "node_5",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_17:BELONGS_TO",
+    "source": "node_1",
+    "target": "node_17",
+    "semantic": "BELONGS_TO",
+    "label": "归属主题",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_1->node_20:BELONGS_TO",
+    "source": "node_1",
+    "target": "node_20",
+    "semantic": "BELONGS_TO",
+    "label": "页面类型",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_2->node_7:CITES",
+    "source": "node_2",
+    "target": "node_7",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_2->node_1:LINKS_TO",
+    "source": "node_2",
+    "target": "node_1",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_2->node_3:LINKS_TO",
+    "source": "node_2",
+    "target": "node_3",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_2->node_16:BELONGS_TO",
+    "source": "node_2",
+    "target": "node_16",
+    "semantic": "BELONGS_TO",
+    "label": "归属主题",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_2->node_18:BELONGS_TO",
+    "source": "node_2",
+    "target": "node_18",
+    "semantic": "BELONGS_TO",
+    "label": "页面类型",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_8:CITES",
+    "source": "node_3",
+    "target": "node_8",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_7:CITES",
+    "source": "node_3",
+    "target": "node_7",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_2:LINKS_TO",
+    "source": "node_3",
+    "target": "node_2",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_4:LINKS_TO",
+    "source": "node_3",
+    "target": "node_4",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_5:LINKS_TO",
+    "source": "node_3",
+    "target": "node_5",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_13:BELONGS_TO",
+    "source": "node_3",
+    "target": "node_13",
+    "semantic": "BELONGS_TO",
+    "label": "归属主题",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_3->node_19:BELONGS_TO",
+    "source": "node_3",
+    "target": "node_19",
+    "semantic": "BELONGS_TO",
+    "label": "页面类型",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_4->node_8:CITES",
+    "source": "node_4",
+    "target": "node_8",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_4->node_9:CITES",
+    "source": "node_4",
+    "target": "node_9",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_4->node_1:LINKS_TO",
+    "source": "node_4",
+    "target": "node_1",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_4->node_3:LINKS_TO",
+    "source": "node_4",
+    "target": "node_3",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_4->node_12:BELONGS_TO",
+    "source": "node_4",
+    "target": "node_12",
+    "semantic": "BELONGS_TO",
+    "label": "归属主题",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_4->node_18:BELONGS_TO",
+    "source": "node_4",
+    "target": "node_18",
+    "semantic": "BELONGS_TO",
+    "label": "页面类型",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_8:CITES",
+    "source": "node_5",
+    "target": "node_8",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_10:CITES",
+    "source": "node_5",
+    "target": "node_10",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_11:CITES",
+    "source": "node_5",
+    "target": "node_11",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_1:LINKS_TO",
+    "source": "node_5",
+    "target": "node_1",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_3:LINKS_TO",
+    "source": "node_5",
+    "target": "node_3",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_15:BELONGS_TO",
+    "source": "node_5",
+    "target": "node_15",
+    "semantic": "BELONGS_TO",
+    "label": "归属主题",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_5->node_20:BELONGS_TO",
+    "source": "node_5",
+    "target": "node_20",
+    "semantic": "BELONGS_TO",
+    "label": "页面类型",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_6->node_7:CITES",
+    "source": "node_6",
+    "target": "node_7",
+    "semantic": "CITES",
+    "label": "引用原文",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_6->node_2:LINKS_TO",
+    "source": "node_6",
+    "target": "node_2",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_6->node_4:LINKS_TO",
+    "source": "node_6",
+    "target": "node_4",
+    "semantic": "LINKS_TO",
+    "label": "语义互链",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_6->node_14:BELONGS_TO",
+    "source": "node_6",
+    "target": "node_14",
+    "semantic": "BELONGS_TO",
+    "label": "归属主题",
+    "confidence": 1
+  },
+  {
+    "id": "edge:node_6->node_21:BELONGS_TO",
+    "source": "node_6",
+    "target": "node_21",
+    "semantic": "BELONGS_TO",
+    "label": "页面类型",
+    "confidence": 1
+  }
+]

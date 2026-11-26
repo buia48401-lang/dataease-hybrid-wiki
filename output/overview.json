@@ -1,0 +1,51 @@
+{
+  "mode": "local-rule-extraction",
+  "idStabilityNote": "node_<index> 仅在相同输入与排序规则下稳定；新增排序靠前的对象可能导致后续编号漂移，不可用作跨版本永久业务主键。",
+  "stats": {
+    "nodes": 21,
+    "edges": 38,
+    "pageNodes": 6,
+    "sourceNodes": 5,
+    "topicNodes": 6,
+    "pageTypeNodes": 4,
+    "degreeSum": 76
+  },
+  "nodeTypes": [
+    {
+      "type": "PAGE",
+      "count": 6
+    },
+    {
+      "type": "SOURCE",
+      "count": 5
+    },
+    {
+      "type": "TOPIC",
+      "count": 6
+    },
+    {
+      "type": "PAGE_TYPE",
+      "count": 4
+    }
+  ],
+  "edgeSemantics": [
+    {
+      "semantic": "CITES",
+      "count": 12
+    },
+    {
+      "semantic": "LINKS_TO",
+      "count": 14
+    },
+    {
+      "semantic": "BELONGS_TO",
+      "count": 12
+    },
+    {
+      "semantic": "RELATED_TO",
+      "count": 0
+    }
+  ],
+  "generatedAt": "2026-11-26T18:48:04.438Z",
+  "sourceBuildId": "wiki-06ae065733ef"
+}
