@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "2.0-three-stage",
+  "buildId": "wiki-06ae065733ef",
+  "builtAt": "2026-11-26T18:37:36.282Z",
+  "stats": {
+    "pages": 6,
+    "sourceCitations": 12,
+    "interlinks": 14,
+    "topicsCovered": 6
+  },
+  "pages": [
+    {
+      "unitId": "unit-05",
+      "slug": "dashboard-quickstart-workflow",
+      "title": "三分钟快速上手：从 MySQL 到仪表板制作全流程",
+      "type": "playbook",
+      "topic": "quickstart",
+      "version": "1.0.0",
+      "status": "active",
+      "summary": "串联 DataEase 仪表板制作的端到端三步主干流程：创建数据源 → 创建数据集 → 制作与分享仪表板。",
+      "contentHash": "0c3e9a60f3ac3fd5511b867ba2eecd524dfde3ea78e9582888babda0e101196e",
+      "conclusions": [
+        "仪表板制作标准三步：第一步创建数据源（如连接 MySQL 并校验通过）→ 第二步基于数据源创建数据集 → 第三步进入可视化分析制作并分享仪表板。",
+        "制作过程中应保持数据准备与可视化分析两层的衔接，确保数据集字段就绪后再拖拉拽生成图表。"
+      ],
+      "sources": [
+        {
+          "rawId": "D5",
+          "sourcePath": "content/raw/02_清洗后资料/D5_快速入门.docx",
+          "title": "D5_快速入门.docx",
+          "anchor": "快速入门 · 4 三分钟快速上手",
+          "points": [
+            "仪表板的制作步骤：创建数据源 --> 创建数据集 --> 制作仪表板。"
+          ]
+        },
+        {
+          "rawId": "D4",
+          "sourcePath": "content/raw/02_清洗后资料/D4_配置MySQL数据源.docx",
+          "title": "D4_配置MySQL数据源.docx",
+          "anchor": "配置 MySQL 数据源 · 连接校验",
+          "points": [
+            "完成 MySQL 数据源连接校验并保存后，方可进入下一步数据集创建。"
+          ]
+        },
+        {
+          "rawId": "D1",
+          "sourcePath": "content/raw/02_清洗后资料/D1_产品介绍.docx",
+          "title": "D1_产品介绍.docx",
+          "anchor": "产品介绍 · 可视化分析层",
+          "points": [
+            "可视化分析层支持通过仪表板、数据大屏完成图表制作与多端分享。"
+          ]
+        }
+      ],
+      "links": [
+        "dataease-product-overview",
+        "datasource-vs-dataset",
+        "mysql-datasource-setup"
+      ],
+      "conflicts": []
+    },
+    {
+      "unitId": "unit-01",
+      "slug": "dataease-product-overview",
+      "title": "DataEase v3 产品定位与三层功能架构",
+      "type": "concept",
+      "topic": "product",
+      "version": "1.0.0",
+      "status": "active",
+      "summary": "DataEase 是开源数据可视化分析工具，通过数据准备、可视化分析与工作台三层架构，帮助业务快速连接数据源、拖拉拽制作图表并分享洞察。",
+      "contentHash": "25ec4be4202fdff599d83be25d4a5fdc24939f544a592d9792fcc5a529855fc7",
+      "conclusions": [
+        "DataEase 是开源的数据可视化分析工具，支持丰富数据源连接、拖拉拽快速制作图表与便捷分享。",
+        "功能架构分为三层：数据准备（数据源与数据集、跨源查询、计算字段与导出）、可视化分析（仪表板、数据大屏、类 Excel 电子表格分析）、工作台（资源概览、快速创建、模板中心、收藏/分享/填报）。"
+      ],
+      "sources": [
+        {
+          "rawId": "D1",
+          "sourcePath": "content/raw/02_清洗后资料/D1_产品介绍.docx",
+          "title": "D1_产品介绍.docx",
+          "anchor": "产品介绍 · 功能架构",
+          "points": [
+            "DataEase 是开源的数据可视化分析工具，帮助用户快速分析数据并洞察业务趋势。",
+            "功能架构分为数据准备、可视化分析和工作台三层。"
+          ]
+        }
+      ],
+      "links": [
+        "dashboard-quickstart-workflow",
+        "datasource-types-and-architecture"
+      ],
+      "conflicts": []
+    },
+    {
+      "unitId": "unit-02",
+      "slug": "datasource-types-and-architecture",
+      "title": "DataEase 支持的五大类数据源与版本清单",
+      "type": "system",
+      "topic": "datasource",
+      "version": "1.0.0",
+      "status": "active",
+      "summary": "梳理 DataEase v3 数据源定义及五大类数据源（数据仓库/数据湖、OLTP、OLAP、数据文件、API 数据源）与主流调试版本。",
+      "contentHash": "613cf768c1a77b986a9b6aa265eb0e0ccbda8804690f685545348cd846382ea1",
+      "conclusions": [
+        "数据源用于管理各类数据连接信息，是数据准备模块的起点。",
+        "五大类数据源包括：① 数据仓库/数据湖（AWS RedShift、Apache Hive 插件）；② OLTP 型数据库（MySQL、MongoDB-BI、SQL Server、Oracle、PostgreSQL、MariaDB、Db2、TiDB、Kingbase、GaussDB、达梦插件）；③ OLAP 型数据库（ClickHouse、Apache Doris、Apache Impala、StarRocks、Elasticsearch）；④ 数据文件（Excel、CSV）；⑤ API 数据源（API、飞书数据源插件）。"
+      ],
+      "sources": [
+        {
+          "rawId": "D2",
+          "sourcePath": "content/raw/02_清洗后资料/D2_数据源概述.docx",
+          "title": "D2_数据源概述.docx",
+          "anchor": "数据源概述 · 支持的数据源类型",
+          "points": [
+            "数据源用来管理各类数据连接信息。",
+            "完整覆盖数据仓库/数据湖、OLTP、OLAP、数据文件、API 五大类数据源及研发调试版本清单。"
+          ]
+        },
+        {
+          "rawId": "D1",
+          "sourcePath": "content/raw/02_清洗后资料/D1_产品介绍.docx",
+          "title": "D1_产品介绍.docx",
+          "anchor": "产品介绍 · 数据准备层",
+          "points": [
+            "数据准备层负责连接数据源并构建数据集，支持跨源查询。"
+          ]
+        }
+      ],
+      "links": [
+        "dataease-product-overview",
+        "datasource-vs-dataset",
+        "mysql-datasource-setup"
+      ],
+      "conflicts": []
+    },
+    {
+      "unitId": "unit-03",
+      "slug": "datasource-vs-dataset",
+      "title": "数据源与数据集的核心区别与上下游关系",
+      "type": "concept",
+      "topic": "dataset",
+      "version": "1.0.0",
+      "status": "active",
+      "summary": "明确区分 DataEase 中“数据源（连接层）”与“数据集（分析准备层）”的职责边界及依赖顺序。",
+      "contentHash": "104c8ecaab5096fd1d43f0cb89679b85429bb2cf296c980bd6fdacf84a6b07be",
+      "conclusions": [
+        "数据源负责管理各类底层数据库、文件或 API 的连接信息（解决“连得上”）。",
+        "数据集基于已配置的数据源，为下一步数据分析或报表制作进行数据准备、字段加工、关联与权限整理（解决“能分析”）。",
+        "在标准流程中，必须先创建数据源，再基于数据源创建数据集，最后用于仪表板制作。"
+      ],
+      "sources": [
+        {
+          "rawId": "D2",
+          "sourcePath": "content/raw/02_清洗后资料/D2_数据源概述.docx",
+          "title": "D2_数据源概述.docx",
+          "anchor": "数据源概述 · 定义",
+          "points": [
+            "数据源用来管理各类数据连接信息。"
+          ]
+        },
+        {
+          "rawId": "D3",
+          "sourcePath": "content/raw/02_清洗后资料/D3_数据集概述.docx",
+          "title": "D3_数据集概述.docx",
+          "anchor": "数据集概述 · 定义",
+          "points": [
+            "数据集为下一步数据分析或报表制作进行相关的数据准备。"
+          ]
+        }
+      ],
+      "links": [
+        "dashboard-quickstart-workflow",
+        "datasource-types-and-architecture"
+      ],
+      "conflicts": []
+    },
+    {
+      "unitId": "unit-04",
+      "slug": "mysql-datasource-setup",
+      "title": "配置 MySQL 数据源完整手册（前提、参数与实操示例）",
+      "type": "playbook",
+      "topic": "mysql",
+      "version": "1.0.0",
+      "status": "active",
+      "summary": "跨 D2、D4、D5 三份文档汇聚 MySQL 数据源配置的前提条件、表 1 基础属性参数说明、四步连接校验流程与官方快速上手示例。",
+      "contentHash": "de9ebcdbff018627eee589976ebf603979947422a4e6fc218761e11e496f08ca",
+      "conclusions": [
+        "配置步骤共四步：登入 DataEase → 选择 MySQL 图标 → 填入 IP、端口、数据库名、用户名、密码等连接信息 → 点击校验并通过后保存。",
+        "表 1 基础属性必填与说明：显示名称、描述、驱动（默认 mysql-connector-java-5.1.46.jar）、主机名/IP 地址、数据库名称、用户名、密码、额外的 JDBC 链接字符集、端口（默认 3306）。",
+        "官方快速上手示例：新建名称“销售额分析”，类型 MySQL，主机名 mysql-de，端口 3306，数据库名 dataease，用户名 root，密码 Password123@mysql（仅作官方示例，严禁改写为生产配置）。"
+      ],
+      "sources": [
+        {
+          "rawId": "D2",
+          "sourcePath": "content/raw/02_清洗后资料/D2_数据源概述.docx",
+          "title": "D2_数据源概述.docx",
+          "anchor": "数据源概述 · OLTP 型数据库",
+          "points": [
+            "MySQL 属于 OLTP 型数据库数据源，研发调试参考版本 MySQL 5.7.36。"
+          ]
+        },
+        {
+          "rawId": "D4",
+          "sourcePath": "content/raw/02_清洗后资料/D4_配置MySQL数据源.docx",
+          "title": "D4_配置MySQL数据源.docx",
+          "anchor": "配置 MySQL 数据源 · 配置步骤与表 1 基础属性说明",
+          "points": [
+            "四步连接流程：登入系统 → 选择 MySQL 图标 → 填写连接参数 → 数据源校验并保存。",
+            "表 1 包含显示名称、描述、驱动、主机名/IP、数据库名称、用户名、密码、额外 JDBC 字符集、端口（默认 3306）。"
+          ]
+        },
+        {
+          "rawId": "D5",
+          "sourcePath": "content/raw/02_清洗后资料/D5_快速入门.docx",
+          "title": "D5_快速入门.docx",
+          "anchor": "快速入门 · 4.1 创建数据源",
+          "points": [
+            "示例配置：销售额分析 / MySQL / mysql-de / 3306 / dataease / root / Password123@mysql。"
+          ]
+        }
+      ],
+      "links": [
+        "dashboard-quickstart-workflow",
+        "datasource-types-and-architecture"
+      ],
+      "conflicts": []
+    },
+    {
+      "unitId": "unit-06",
+      "slug": "qa-traceability-and-refusal-policy",
+      "title": "企业知识库问答溯源与越界拒答治理策略",
+      "type": "policy",
+      "topic": "general",
+      "version": "1.0.0",
+      "status": "active",
+      "summary": "规定 DataEase v3 知识工作台的资料边界、关键结论强制溯源门禁以及资料外实时经营数据问题的标准拒答口径。",
+      "contentHash": "be4ae9302d14c395cf236a4f475d2f16126dc6741543e31effc16f84152829ec",
+      "conclusions": [
+        "资料范围严格限定在已冻结的 DataEase v3 官方产品文档（D1–D5），所有知识型事实结论必须附带有效 [n] 引用并可回跳至当前有效版本 Raw 原文。",
+        "涉及企业实时订单、库存或经营数据（如“今天订单为什么少了 3 条”）属于资料外越界问题，严禁大模型猜测，必须按固定口径拒答：当前资料未包含相关信息，请补充资料或转人工确认。",
+        "当来源映射缺失或状态为 unverified/stale 时，前端必须显式标注“溯源未完成”，不得伪造证据卡。"
+      ],
+      "sources": [
+        {
+          "rawId": "D1",
+          "sourcePath": "content/raw/02_清洗后资料/D1_产品介绍.docx",
+          "title": "D1_产品介绍.docx",
+          "anchor": "产品介绍 · 资料边界",
+          "points": [
+            "当前知识库仅覆盖 DataEase v3 产品概念、数据源、数据集与仪表板操作说明，不含企业实时业务订单数据。"
+          ]
+        }
+      ],
+      "links": [
+        "dataease-product-overview",
+        "datasource-vs-dataset"
+      ],
+      "conflicts": []
+    }
+  ],
+  "conflicts": []
+}

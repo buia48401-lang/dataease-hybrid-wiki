@@ -1,0 +1,7 @@
+{
+  "authoring_batch": "units-v1-dataease",
+  "model": "human-verified-from-d1-d5-cleaned",
+  "prompt_version": "hybrid-n3-v2",
+  "authored_at": "2026-11-27T02:35:00+08:00",
+  "note": "非确定性起草元数据隔离存放于本文件，不参与 content_hash 计算。"
+}

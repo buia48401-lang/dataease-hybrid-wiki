@@ -4,6 +4,8 @@ import type {
   DocumentTopic,
   DocumentsListResponse,
   OverviewResponse,
+  WikiListResponse,
+  WikiPageDetail,
 } from "@hybrid/contracts";
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
@@ -96,5 +98,25 @@ export async function deleteDocumentById(id: string): Promise<{ ok: boolean; mes
   const res = await fetch(apiUrl(`/api/documents/${encodeURIComponent(id)}`), {
     method: "DELETE",
   });
+  return (await res.json()) as { ok: boolean; message: string };
+}
+
+export async function fetchWikiList(params: { search?: string; type?: string } = {}): Promise<WikiListResponse> {
+  const qs = new URLSearchParams();
+  if (params.search) qs.set("search", params.search);
+  if (params.type && params.type !== "all") qs.set("type", params.type);
+  const res = await fetch(apiUrl(`/api/wiki?${qs.toString()}`), { cache: "no-store" });
+  if (!res.ok) throw new Error(`Wiki 列表 API 返回 HTTP ${res.status}`);
+  return (await res.json()) as WikiListResponse;
+}
+
+export async function fetchWikiDetail(slug: string): Promise<WikiPageDetail> {
+  const res = await fetch(apiUrl(`/api/wiki/${encodeURIComponent(slug)}`), { cache: "no-store" });
+  if (!res.ok) throw new Error(`Wiki 详情 API 返回 HTTP ${res.status}`);
+  return (await res.json()) as WikiPageDetail;
+}
+
+export async function triggerWikiRecompile(): Promise<{ ok: boolean; message: string }> {
+  const res = await fetch(apiUrl("/api/wiki/recompile"), { method: "POST" });
   return (await res.json()) as { ok: boolean; message: string };
 }

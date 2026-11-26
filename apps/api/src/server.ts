@@ -11,6 +11,8 @@ import { MaxkbAdapter, loadMaxkbConfigFromEnv } from "@hybrid/maxkb-adapter";
 import { WorkbenchDatabase } from "./data/db.js";
 import { DocumentService } from "./documents/service.js";
 import { documentsRoutes } from "./routes/documents.js";
+import { wikiRoutes } from "./routes/wiki.js";
+import { compileWiki, readWikiManifest } from "./wiki/compiler.js";
 
 export interface BuildServerOptions {
   dbPath?: string;
@@ -27,6 +29,9 @@ export async function buildServer(opts: BuildServerOptions = {}): Promise<Fastif
   const maxkb = opts.maxkbAdapter ?? new MaxkbAdapter(loadMaxkbConfigFromEnv());
   const docService = new DocumentService(db, repoRoot);
   await docService.seedDataEaseBaseline();
+  if (!readWikiManifest(repoRoot)) {
+    await compileWiki(repoRoot);
+  }
 
   await app.register(cors, { origin: true, credentials: true });
   await app.register(multipart, {
@@ -82,6 +87,7 @@ export async function buildServer(opts: BuildServerOptions = {}): Promise<Fastif
   });
 
   await app.register(documentsRoutes(docService));
+  await app.register(wikiRoutes(repoRoot));
 
   app.addHook("onClose", async () => {
     db.close();
