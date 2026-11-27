@@ -267,7 +267,7 @@ export async function compileWiki(repoRoot: string): Promise<{
     }
 
     const indexLines = [
-      "# DataEase v3 企业知识库索引",
+      "# 企业知识库索引",
       "",
       `- 编译批次：\`${buildId}\``,
       `- 知识页数：${pages.length} | 来源引用：${sourceCitations} | 互链：${interlinks}`,

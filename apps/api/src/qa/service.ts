@@ -247,7 +247,7 @@ export class QaService {
       type: "meta",
       turnId,
       chatId,
-      knowledgeScope: "DataEase v3 本地编译基线（未配置实时 MAXKB_API_KEY）",
+      knowledgeScope: "企业知识库本地编译基线（未配置实时 MAXKB_API_KEY）",
       activeVersion: "v1.0-baseline",
       route: "local_baseline",
       citationChannel: "L1_workflow_citation_envelope",
@@ -272,7 +272,7 @@ export class QaService {
         type: "fallback",
         turnId,
         code: "NO_EVIDENCE",
-        reason: "问题涉及企业实时经营数据，不在 DataEase v3 文档范围内，已触发零幻觉拒答。",
+        reason: "问题涉及企业实时经营数据，不在企业知识库文档范围内，已触发零幻觉拒答。",
         retryable: false,
       });
       emit({ type: "done", turnId, gateStatus: "refused_no_evidence" });

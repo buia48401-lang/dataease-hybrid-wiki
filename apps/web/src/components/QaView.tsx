@@ -315,7 +315,7 @@ export function QaView() {
           </div>
           <div className="mt-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
             <div className="font-semibold text-slate-200">当前知识空间</div>
-            <div className="mt-1 text-[11px] text-slate-400">DataEase v3 双库底座</div>
+            <div className="mt-1 text-[11px] text-slate-400">MaxKB v2 双库底座</div>
             <div className="mt-1.5 text-[11px] text-emerald-300">● Raw + Wiki 映射就绪</div>
           </div>
         </aside>
@@ -325,7 +325,7 @@ export function QaView() {
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1">
             {turns.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <h2 className="text-lg font-bold text-white">想从 DataEase v3 知识库中了解什么？</h2>
+                <h2 className="text-lg font-bold text-white">想从企业知识库中了解什么？</h2>
                 <p className="mt-1 text-xs text-slate-400">
                   点击下方推荐问题，或尝试越界题「我们公司今天的订单为什么少了 3 条？」验证零幻觉拒答
                 </p>

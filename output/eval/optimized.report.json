@@ -8,7 +8,7 @@
   "caseCount": 9,
   "passed": 7,
   "totalScore": 97.4,
-  "elapsedMs": 2,
+  "elapsedMs": 3,
   "metrics": [
     {
       "key": "correct_source_hit",
@@ -809,5 +809,5 @@
     "isolatedSessionPerCase": true,
     "prodDataTouched": false
   },
-  "generatedAt": "2026-11-26T18:48:05.573Z"
+  "generatedAt": "2026-11-27T03:05:44.895Z"
 }

@@ -31,14 +31,14 @@
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
-      "text": "DataEase v3 Enterprise Knowledge Workbench — MaxKB v2 Hybrid Architecture",
+      "text": "Enterprise Knowledge Workbench — MaxKB v2 Hybrid Architecture",
       "fontSize": 28,
       "fontFamily": 2,
       "textAlign": "left",
       "verticalAlign": "top",
       "baseline": 26,
       "containerId": null,
-      "originalText": "DataEase v3 Enterprise Knowledge Workbench — MaxKB v2 Hybrid Architecture",
+      "originalText": "Enterprise Knowledge Workbench — MaxKB v2 Hybrid Architecture",
       "lineHeight": 1.25
     },
     {
@@ -1916,14 +1916,14 @@
       "backgroundColor": "transparent",
       "fillStyle": "solid",
       "strokeWidth": 1,
-      "text": "content/raw/ (Immutable Freeze)\nD1-D5 DataEase v3 Docs (.docx)\nraw-sha256.csv Checksums\nNever Mutated After Ingestion",
+      "text": "content/raw/ (Immutable Freeze)\nD1-D5 Product Docs (.docx)\nraw-sha256.csv Checksums\nNever Mutated After Ingestion",
       "fontSize": 13,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
       "baseline": 13,
       "containerId": "st-raw",
-      "originalText": "content/raw/ (Immutable Freeze)\nD1-D5 DataEase v3 Docs (.docx)\nraw-sha256.csv Checksums\nNever Mutated After Ingestion",
+      "originalText": "content/raw/ (Immutable Freeze)\nD1-D5 Product Docs (.docx)\nraw-sha256.csv Checksums\nNever Mutated After Ingestion",
       "lineHeight": 1.3
     },
     {

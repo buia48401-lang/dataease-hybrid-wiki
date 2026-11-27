@@ -1,5 +1,5 @@
 /**
- * DataEase v3 企业级知识工作台共享契约（@hybrid/contracts）
+ * 企业级知识工作台共享契约（@hybrid/contracts）
  * 统一服务 apps/web、apps/api 与 packages/maxkb-adapter。
  */
 
@@ -502,7 +502,7 @@ export interface EvalLatestResponse {
   comparison: EvalComparison | null;
 }
 
-/** 离线演示兜底数据（DataEase v3 D1-D5 主题一致，结构与实时 API 100% 相同） */
+/** 离线演示兜底数据（与 D1-D5 主题一致，结构与实时 API 100% 相同） */
 export function createOfflineDemoOverview(): OverviewResponse {
   const now = new Date().toISOString();
   return {

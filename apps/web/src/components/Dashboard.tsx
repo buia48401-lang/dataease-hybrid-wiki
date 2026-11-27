@@ -369,7 +369,7 @@ export function Dashboard({ initialData }: { initialData: OverviewResponse }) {
         {/* 面板 4：最近文档 */}
         <div className="dashboard-panel flex flex-col p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[15px] font-semibold text-slate-100">最近文档（DataEase v3）</h2>
+            <h2 className="text-[15px] font-semibold text-slate-100">最近文档</h2>
             <Link href="/documents" className="text-[12px] text-emerald-300 hover:underline">
               查看全部 →
             </Link>

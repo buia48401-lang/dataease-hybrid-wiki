@@ -2,7 +2,7 @@
   "name": "dataease-hybrid-wiki",
   "version": "1.0.0",
   "private": true,
-  "description": "DataEase v3 企业级知识工作台（MaxKB v2 混合架构）",
+  "description": "企业级知识工作台（MaxKB v2 混合架构）",
   "engines": {
     "node": ">=20"
   },

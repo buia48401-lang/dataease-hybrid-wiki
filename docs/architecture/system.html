@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>企业级知识工作台 · 系统架构图</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #101a2e;
+    --panel-2: #142238;
+    --line: #22314d;
+    --text: #dbe6f5;
+    --muted: #8ba3c2;
+    --cyan: #38bdf8;
+    --magenta: #e879f9;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 32px 16px 64px;
+    display: flex;
+    justify-content: center;
+  }
+  .canvas { width: 1360px; max-width: 100%; }
+
+  /* ===== 标题 ===== */
+  .title-bar { text-align: center; margin-bottom: 28px; }
+  .title-bar h1 { font-size: 26px; letter-spacing: 1px; }
+  .title-bar h1 em { color: var(--cyan); font-style: normal; }
+  .title-bar p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .title-bar .badges { margin-top: 12px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+    color: var(--muted);
+  }
+  .badge b { color: var(--text); font-weight: 600; }
+
+  /* ===== 图层通用 ===== */
+  .layer {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    padding: 14px 18px 16px;
+    position: relative;
+  }
+  .layer + .arrow-down { margin: 0 auto; }
+  .layer-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .layer-head .name { font-size: 16px; font-weight: 700; }
+  .layer-head .meta { font-size: 12px; color: var(--muted); }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+    letter-spacing: .5px;
+  }
+
+  /* ===== 连接箭头 ===== */
+  .arrow-down {
+    width: 2px; height: 34px; background: var(--line);
+    position: relative; margin: 0 auto;
+  }
+  .arrow-down::after {
+    content: ""; position: absolute; bottom: -1px; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: var(--line);
+  }
+  .arrow-down .label {
+    position: absolute; top: 50%; left: 26px; transform: translateY(-50%);
+    white-space: nowrap; font-size: 12px; color: var(--muted);
+    background: var(--bg); padding: 2px 8px; border-radius: 4px;
+    border: 1px dashed var(--line);
+  }
+  .arrow-down .label.right { left: auto; right: 26px; }
+
+  /* ===== 浏览器层 ===== */
+  .routes { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .route {
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--panel-2);
+    padding: 8px 6px; text-align: center; cursor: default;
+    transition: border-color .15s, transform .15s;
+  }
+  .route:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .route .path { font-family: Consolas, monospace; font-size: 12px; color: var(--cyan); }
+  .route .desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* ===== 中段双列布局：主链 + 外部服务 ===== */
+  .mid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: stretch; }
+
+  /* ===== Web 层 ===== */
+  .layer.web { border-top: 3px solid var(--magenta); }
+  .layer.web .tag { background: rgba(232,121,249,.12); color: var(--magenta); }
+  .web-cols { display: grid; grid-template-columns: 1fr 220px; gap: 12px; }
+  .box-group { border: 1px dashed var(--line); border-radius: 8px; padding: 10px; }
+  .box-group .g-title { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-family: Consolas, monospace; font-size: 12px;
+    background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 9px;
+  }
+  .chip.hl { color: var(--magenta); border-color: rgba(232,121,249,.4); }
+
+  /* ===== API 层 ===== */
+  .layer.api { border-top: 3px solid var(--cyan); }
+  .layer.api .tag { background: rgba(56,189,248,.12); color: var(--cyan); }
+  .api-routes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
+  .api-route {
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);
+    padding: 7px 5px; text-align: center;
+  }
+  .api-route:hover { border-color: var(--cyan); }
+  .api-route .m { font-family: Consolas, monospace; font-size: 12px; color: var(--cyan); }
+  .api-route .d { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .api-modules { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .mod {
+    border-left: 3px solid var(--blue); border-radius: 6px;
+    background: var(--panel-2); padding: 8px 10px;
+  }
+  .mod:hover { background: #182c48; }
+  .mod .m-name { font-size: 13px; font-weight: 600; }
+  .mod .m-desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .mod.c-green { border-left-color: var(--green); }
+  .mod.c-amber { border-left-color: var(--amber); }
+  .mod.c-violet { border-left-color: var(--violet); }
+  .mod.c-red { border-left-color: var(--red); }
+  .mod.c-cyan { border-left-color: var(--cyan); }
+
+  /* ===== 右侧外部服务 ===== */
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .layer.ext { border-top: 3px solid var(--green); flex: 1; display: flex; flex-direction: column; }
+  .layer.ext .tag { background: rgba(52,211,153,.12); color: var(--green); }
+  .kb {
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2);
+    padding: 9px 11px; margin-bottom: 8px;
+  }
+  .kb .kb-name { font-size: 13px; font-weight: 600; color: var(--green); }
+  .kb .kb-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .ext-note { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .layer.shared { border-top: 3px solid var(--violet); }
+  .layer.shared .tag { background: rgba(167,139,250,.12); color: var(--violet); }
+  .shared p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .shared code { font-family: Consolas, monospace; color: var(--violet); font-size: 12px; }
+
+  /* ===== API → MaxKB 横向箭头 ===== */
+  .link-h {
+    position: absolute; pointer-events: none;
+  }
+
+  /* ===== 存储层 ===== */
+  .storage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .store {
+    border: 1px solid var(--line); border-left: 3px solid var(--amber);
+    border-radius: 8px; background: var(--panel-2); padding: 10px 12px;
+  }
+  .store:hover { border-color: var(--amber); }
+  .store .s-name { font-family: Consolas, monospace; font-size: 13px; color: var(--amber); }
+  .store .s-desc { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+  .pipeline { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  .pipeline .st {
+    font-family: Consolas, monospace; font-size: 11px;
+    border: 1px solid rgba(251,191,36,.4); color: var(--amber);
+    border-radius: 4px; padding: 1px 7px; background: rgba(251,191,36,.06);
+  }
+  .pipeline .to { color: var(--muted); font-size: 11px; }
+
+  /* ===== 降级路径 ===== */
+  .layer.fallback { border: 1px dashed rgba(248,113,113,.5); background: rgba(248,113,113,.04); }
+  .fallback-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .fb {
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px;
+    background: var(--panel-2);
+  }
+  .fb .f-t { font-size: 12px; color: var(--red); font-weight: 600; }
+  .fb .f-d { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.55; }
+
+  /* ===== 底部说明 ===== */
+  .foot {
+    margin-top: 24px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.8;
+  }
+  .foot code { font-family: Consolas, monospace; color: var(--cyan); }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- 标题 -->
+  <div class="title-bar">
+    <h1><em>企业级知识工作台</em> · 系统架构</h1>
+    <p>自研确定性治理层 + MaxKB v2 概率性 RAG 底座的混合架构</p>
+    <div class="badges">
+      <span class="badge">前端 <b>Next.js 16 / React 19 / Tailwind 4</b></span>
+      <span class="badge">后端 <b>Fastify 5 / Node 24</b></span>
+      <span class="badge">存储 <b>node:sqlite</b></span>
+      <span class="badge">RAG <b>MaxKB v2 WORK_FLOW</b></span>
+      <span class="badge">语言 <b>TypeScript strict</b></span>
+    </div>
+  </div>
+
+  <!-- L1 浏览器 -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="name">浏览器</span>
+      <span class="meta">React 19 SPA 视图 · fetch + SSE 流式渲染</span>
+      <span class="tag" style="background:rgba(96,165,250,.12);color:var(--blue)">CLIENT</span>
+    </div>
+    <div class="routes">
+      <div class="route"><div class="path">/login</div><div class="desc">本地认证门禁</div></div>
+      <div class="route"><div class="path">/dashboard</div><div class="desc">总览 6 面板</div></div>
+      <div class="route"><div class="path">/documents</div><div class="desc">文档处理中心</div></div>
+      <div class="route"><div class="path">/…/changes</div><div class="desc">A/B 变更回滚</div></div>
+      <div class="route"><div class="path">/wiki</div><div class="desc">可溯源 Wiki</div></div>
+      <div class="route"><div class="path">/knowledge-graph</div><div class="desc">三视图图谱</div></div>
+      <div class="route"><div class="path">/ask</div><div class="desc">流式溯源问答</div></div>
+      <div class="route"><div class="path">/evaluation</div><div class="desc">质量评测台</div></div>
+    </div>
+  </div>
+
+  <div class="arrow-down"><span class="label">HTTP / SSE（7 类事件流）</span></div>
+
+  <!-- L2 中段：主链 + 外部服务 -->
+  <div class="mid">
+    <div style="display:flex;flex-direction:column;gap:0;min-width:0">
+
+      <!-- L2.1 Web -->
+      <div class="layer web">
+        <div class="layer-head">
+          <span class="name">apps/web — 前端工作台</span>
+          <span class="meta">Next.js 16 App Router（Turbopack）· :3100</span>
+          <span class="tag">WEB</span>
+        </div>
+        <div class="web-cols">
+          <div class="box-group">
+            <div class="g-title">App Router 页面（src/app/*/page.tsx）</div>
+            <div class="chips">
+              <span class="chip">dashboard</span><span class="chip">documents/[id]/changes</span>
+              <span class="chip">wiki</span><span class="chip">knowledge-graph</span>
+              <span class="chip hl">ask（SSE 三栏问答）</span><span class="chip">evaluation</span>
+              <span class="chip">settings</span>
+            </div>
+          </div>
+          <div class="box-group">
+            <div class="g-title">本地认证 + 基础设施</div>
+            <div class="chips">
+              <span class="chip hl">/api/auth · httpOnly 8h</span>
+              <span class="chip">components/AppShell</span>
+              <span class="chip">lib · SSE 解析 / 主题</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-down"><span class="label">REST · 共享 @hybrid/contracts 类型契约</span></div>
+
+      <!-- L2.2 API -->
+      <div class="layer api">
+        <div class="layer-head">
+          <span class="name">apps/api — 治理与控制 API</span>
+          <span class="meta">Fastify 5 + tsx watch · :4100 · CORS</span>
+          <span class="tag">API</span>
+        </div>
+        <div class="api-routes">
+          <div class="api-route"><div class="m">documents</div><div class="d">上传/状态机</div></div>
+          <div class="api-route"><div class="m">wiki</div><div class="d">编译产物</div></div>
+          <div class="api-route"><div class="m">graph</div><div class="d">节点/边</div></div>
+          <div class="api-route"><div class="m">qa (SSE)</div><div class="d">流式问答</div></div>
+          <div class="api-route"><div class="m">mappings-changes</div><div class="d">映射/回滚</div></div>
+          <div class="api-route"><div class="m">evaluation</div><div class="d">9 维评测</div></div>
+          <div class="api-route"><div class="m">settings</div><div class="d">脱敏/探测</div></div>
+        </div>
+        <div class="api-modules">
+          <div class="mod"><div class="m-name">documents</div><div class="m-desc">SHA-256 查重 · 9 阶段生命周期 · mammoth 解析</div></div>
+          <div class="mod c-green"><div class="m-name">wiki</div><div class="m-desc">零 LLM 确定性编译 · .wiki.lock 并发锁</div></div>
+          <div class="mod c-cyan"><div class="m-name">graph</div><div class="m-desc">manifest 确定性抽取 · 度数守恒校验</div></div>
+          <div class="mod c-red"><div class="m-name">qa</div><div class="m-desc">引用门禁 · L1/L2/L3 降级 · 拒答分流</div></div>
+          <div class="mod c-amber"><div class="m-name">changes</div><div class="m-desc">A/B 候选 · KB 版本切换 · 一键回滚</div></div>
+          <div class="mod c-violet"><div class="m-name">eval</div><div class="m-desc">Q1–Q9 题库 · SHA-256 一致性门禁</div></div>
+        </div>
+      </div>
+
+      <div class="arrow-down"><span class="label right">文件读写</span></div>
+
+      <!-- L2.3 本地存储 -->
+      <div class="layer">
+        <div class="layer-head">
+          <span class="name">本地确定性存储</span>
+          <span class="meta">零外部数据库依赖 · 唯一状态源</span>
+          <span class="tag" style="background:rgba(251,191,36,.12);color:var(--amber)">STORAGE</span>
+        </div>
+        <div class="storage">
+          <div class="store">
+            <div class="s-name">data/db.sqlite</div>
+            <div class="s-desc">node:sqlite 内置模块 · 文档台账 / 同步作业 / 变更记录</div>
+          </div>
+          <div class="store">
+            <div class="s-name">data/uploads-raw/</div>
+            <div class="s-desc">Raw 原文件只读冻结区 · SHA-256 存证</div>
+          </div>
+          <div class="store">
+            <div class="s-name">content/</div>
+            <div class="s-desc">三段式编译产物</div>
+            <div class="pipeline">
+              <span class="st">raw</span><span class="to">→</span>
+              <span class="st">units</span><span class="to">→</span>
+              <span class="st">wiki</span>
+            </div>
+          </div>
+          <div class="store">
+            <div class="s-name">output/</div>
+            <div class="s-desc">maxkb-wiki-export 双库导入包 · 图谱 JSON · 评测报告</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：共享契约 + MaxKB -->
+    <div class="side">
+      <div class="layer shared">
+        <div class="layer-head">
+          <span class="name">packages/contracts</span>
+          <span class="tag">SHARED</span>
+        </div>
+        <p>前后端唯一类型契约：错误码、文档 / 同步 / 图谱 / 评测全部接口定义，<code>@hybrid/*</code> workspace 引用。</p>
+      </div>
+
+      <div class="layer ext">
+        <div class="layer-head">
+          <span class="name">MaxKB v2 高级智能体</span>
+          <span class="meta">外部服务</span>
+          <span class="tag">RAG BASE</span>
+        </div>
+        <div class="kb">
+          <div class="kb-name">Raw KB</div>
+          <div class="kb-desc">原始资料知识库 · 清洗稿分段入库</div>
+        </div>
+        <div class="kb">
+          <div class="kb-name">Wiki KB</div>
+          <div class="kb-desc">编译知识库 · 版本化切换 / 物理退出回滚</div>
+        </div>
+        <div class="kb">
+          <div class="kb-name">WORK_FLOW App</div>
+          <div class="kb-desc">双库路由 + rank-based RRF 融合 + 跨库去重 · stream=true SSE</div>
+        </div>
+        <div class="ext-note">
+          经 <b style="color:var(--green)">packages/maxkb-adapter</b> 唯一适配出口访问：<br />
+          GET /chat/api/open → chat_id<br />
+          POST /chat/api/chat_message/{id}<br />
+          Embedding / Rerank / Qwen 由 MaxKB 托管
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 异常与降级 -->
+  <div style="height:34px"></div>
+  <div class="layer fallback">
+    <div class="layer-head">
+      <span class="name">异常与降级路径</span>
+      <span class="meta">qa 模块内严格分流 · 图中虚线语义</span>
+      <span class="tag" style="background:rgba(248,113,113,.12);color:var(--red)">FALLBACK</span>
+    </div>
+    <div class="fallback-list">
+      <div class="fb"><div class="f-t">节点结束 ≠ 全局结束</div><div class="f-d">区分 node_is_end 与全局 is_end，避免流式误中断</div></div>
+      <div class="fb"><div class="f-t">引用门禁拒答</div><div class="f-d">L1 引用块剥离，关键结论不可回查 Raw 原文时强制降级「溯源未完成」</div></div>
+      <div class="fb"><div class="f-t">502 网关故障</div><div class="f-d">HTTP 502 独立重试与报错，不与拒答混淆</div></div>
+      <div class="fb"><div class="f-t">离线基线回放</div><div class="f-d">未配置 MAXKB_API_KEY 时以本地确定性基线运行，无缝切换</div></div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="foot">
+    源码对应：本图拓扑与 <code>apps/web</code> · <code>apps/api</code> · <code>packages/*</code> 实际路由与模块一一对应<br />
+    同源三件套：<code>system.excalidraw</code>（可编辑） · <code>system.svg</code> · <code>system.png</code> · 本文件 <code>system.html</code>
+  </div>
+</div>
+</body>
+</html>

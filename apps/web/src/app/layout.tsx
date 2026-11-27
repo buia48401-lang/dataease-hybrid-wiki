@@ -4,7 +4,7 @@ import "./globals.css";
 import { AppShell } from "../components/AppShell";
 
 export const metadata: Metadata = {
-  title: "企业级知识工作台 · DataEase v3",
+  title: "企业级知识工作台",
   description: "基于 MaxKB v2 高级智能体的企业级知识工作台：Raw 冻结、三段式 Wiki、三视图图谱与可溯源问答",
 };
 

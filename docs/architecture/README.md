@@ -1,4 +1,4 @@
-# DataEase v3 Enterprise Knowledge Workbench — System Architecture (N7B)
+# 企业级知识工作台 Enterprise Knowledge Workbench — System Architecture (N7B)
 
 本目录包含面向当前真实代码库生成的架构图三件套（全部由同一拓扑坐标源生成，严禁手工拼凑或与真实代码脱节）：
 
