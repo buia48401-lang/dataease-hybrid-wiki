@@ -22,7 +22,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
       </head>
-      <body className="min-h-screen antialiased">
+      {/* 浏览器扩展会在 body 上注入 mpa-* 等属性，抑制仅针对该元素的水合警告 */}
+      <body className="min-h-screen antialiased" suppressHydrationWarning>
         <AppShell>{children}</AppShell>
       </body>
     </html>
